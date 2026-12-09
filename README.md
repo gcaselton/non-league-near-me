@@ -1,6 +1,6 @@
 # Non-League Near Me
 
-A Next.js web app for finding non-league football fixtures near a UK postcode.
+Non-League Near Me is a web app that helps users discover English non-league football matches within a chosen distance of a UK postcode. It combines football fixture data from GOAL API and several official league websites with club and ground information from Non-League Grounds API, using Postcodes.io to resolve user locations.
 
 ## Technology
 
@@ -14,14 +14,49 @@ A Next.js web app for finding non-league football fixtures near a UK postcode.
 
 ## Local setup
 
-1. Install dependencies with `npm install`.
-2. Copy `.env.example` to `.env.local`.
-3. Set `GOAL_API_KEY` to a server-only GOAL API key.
-4. Run `npm run dev`.
+### Prerequisites
 
-Do not prefix the GOAL key with `NEXT_PUBLIC_`.
-For Vercel, configure `GOAL_API_KEY` in the project's Environment Variables for each
-deployment environment that needs access to GOAL.
+- Git, to clone the repository.
+- Node.js 20.9.0 or later (required by the installed Next.js 16.5.1).
+- npm 9 or later is recommended. The committed lockfile uses format v3; the project does
+  not declare a separate npm engine.
+
+### Clone and install
+
+```sh
+git clone https://github.com/gcaselton/non-league-near-me.git
+cd non-league-near-me
+npm ci
+```
+
+### Configure the GOAL API key
+
+Fixture searches require a GOAL API key. Create a free account at
+[goal-api.com](https://goal-api.com/) and generate a key from its dashboard. Copy
+`.env.example` to `.env.local` (use `cp .env.example .env.local` in macOS/Linux or
+`Copy-Item .env.example .env.local` in PowerShell), then set:
+
+```text
+GOAL_API_KEY=your_api_key
+```
+
+Keep this key server-side: do not prefix it with `NEXT_PUBLIC_` or commit `.env.local`.
+Postcodes.io, Non-League Grounds, and the NPL, Isthmian and Southern League fixture pages
+are accessed without credentials. `GOAL_API_KEY` is the only environment variable used by the application; `.env.example` documents it.
+
+### Run locally
+
+```sh
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). To verify the project, run:
+
+```sh
+npm test
+npm run typecheck
+npm run build
+```
 
 ## Backend endpoint
 
