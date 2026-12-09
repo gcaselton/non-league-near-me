@@ -23,6 +23,8 @@ the responsive interface consumes a consistent internal fixture model.
 4. Run `npm run dev`.
 
 Do not prefix the GOAL key with `NEXT_PUBLIC_`.
+For Vercel, configure `GOAL_API_KEY` in the project's Environment Variables for each
+deployment environment that needs access to GOAL.
 
 ## Backend endpoint
 
@@ -48,7 +50,9 @@ the current-month fixture lists from the NPL, Isthmian and Southern League websi
 matches teams to the Non-League Grounds catalogue, calculates haversine distances, filters
 by radius and sorts nearest-first. Duplicate fixtures are collapsed by normalized home and
 away names and kick-off time; the Trident League record is preferred when both sources
-provide a match.
+provide a match. GOAL requests are scoped to catalogued English non-league competitions;
+fixture pagination is bounded, and searches fail explicitly rather than returning an
+incomplete GOAL result if that bound is reached.
 
 ## Data model
 
@@ -107,6 +111,9 @@ Please credit and link to Non-League Grounds when displaying club or ground data
 
 - GOAL club and competition IDs are provider-specific and require name/alias mapping.
 - GOAL competition coverage is broad but can contain incomplete stadium or league data.
+- GOAL fixture searches have a 20-page request budget across eligible English competitions.
+- The public fixtures endpoint has no rate limit; high or abusive traffic can consume the
+  GOAL API quota. Add durable rate limiting before wider public use.
 - Postcode lookup provides a postcode centroid, not an exact street-level location.
 - The Trident League feeds use only the bare `/fixtures` pages, which show the current
   calendar month's fixtures. Searches outside the current month therefore rely on GOAL
