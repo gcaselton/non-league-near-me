@@ -1,8 +1,6 @@
 # Non-League Near Me
 
-A Next.js App Router project for finding non-league football fixtures near a UK postcode.
-The server-side pipeline integrates external fixture, club/ground and postcode data sources;
-the responsive interface consumes a consistent internal fixture model.
+A Next.js web app for finding non-league football fixtures near a UK postcode.
 
 ## Technology
 
@@ -10,10 +8,9 @@ the responsive interface consumes a consistent internal fixture model.
 - TypeScript
 - React
 - GOAL API for football fixtures
-- The NPL, Isthmian and Southern League official fixture pages for additional Step 3/4
-  fixtures
+- Non-League Grounds API for clubs and ground coordinates
+- The NPL, Isthmian and Southern League official fixture pages for additional Step 3/4 fixtures
 - Postcodes.io for UK postcode coordinates
-- Non-League Grounds for clubs and ground coordinates
 
 ## Local setup
 
